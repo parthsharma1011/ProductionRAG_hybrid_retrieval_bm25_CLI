@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Virtual environment
+.venv/
+
+# Generated indexes and query cache
+.index/
+.cache/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Web app state and builds
+.kb/
+.index.tmp/
+web/node_modules/
+web/dist/

@@ -37,6 +37,16 @@ class ConversationMemory:
     def clear(self) -> None:
         self._turns.clear()
 
+    def resize(self, window: int) -> None:
+        """Change how many exchanges are kept, dropping the oldest if needed."""
+        self._window = window
+        while len(self._turns) > self._window * 2:
+            self._turns.popleft()
+
+    @property
+    def window(self) -> int:
+        return self._window
+
     @property
     def num_turns(self) -> int:
         return len(self._turns)
